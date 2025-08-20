@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="~{fragments/fragments :: head}"></div>
+    <title th:text="${title}"></title>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="text-center py-4" th:text="'Best ' + ${title}"></h1>
+        <div class="justify-content-center row">
+            <ul class="col-3 list-group" th:if="${list.size() > 0}">
+                <li th:each="item : ${list}">
+                    <div class="card d-flex align-items-center justify-content-center">
+                        <p class="pt-2" th:text="${item.title}"></p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
